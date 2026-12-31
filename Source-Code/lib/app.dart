@@ -4,11 +4,22 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/onboarding_screen.dart';
+import 'screens/splash_screen.dart';
 import 'theme/theme.dart';
 import 'widgets/widgets.dart';
 
+enum _AppStage { splash, onboarding, main }
+
 class RainWaterApp extends StatefulWidget {
-  const RainWaterApp({super.key});
+  const RainWaterApp({
+    super.key,
+    this.skipSplash = false,
+    this.splashDuration = const Duration(milliseconds: 1800),
+  });
+
+  final bool skipSplash;
+  final Duration splashDuration;
 
   @override
   State<RainWaterApp> createState() => _RainWaterAppState();
@@ -23,6 +34,7 @@ class _RainWaterAppState extends State<RainWaterApp> {
   ];
 
   final ThemeMode _themeMode = ThemeMode.system;
+  late _AppStage _stage = widget.skipSplash ? _AppStage.main : _AppStage.splash;
   int _selectedIndex = 0;
 
   @override
@@ -34,19 +46,36 @@ class _RainWaterAppState extends State<RainWaterApp> {
       const GuideScreen(),
     ];
 
+    final homeChild = switch (_stage) {
+      _AppStage.splash => SplashScreen(
+          key: const ValueKey('splash'),
+          duration: widget.splashDuration,
+          onComplete: () => setState(() => _stage = _AppStage.onboarding),
+        ),
+      _AppStage.onboarding => OnboardingScreen(
+          key: const ValueKey('onboarding'),
+          onContinue: () => setState(() => _stage = _AppStage.main),
+        ),
+      _AppStage.main => Scaffold(
+          key: const ValueKey('main'),
+          body: IndexedStack(index: _selectedIndex, children: destinations),
+          bottomNavigationBar: AppBottomNavBar(
+            selectedIndex: _selectedIndex,
+            onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+            items: _navItems,
+          ),
+        ),
+    };
+
     return MaterialApp(
-      title: 'RainWater Calculator',
+      title: 'Salary Scope',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       themeMode: _themeMode,
-      home: Scaffold(
-        body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: AppBottomNavBar(
-          selectedIndex: _selectedIndex,
-          onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          items: _navItems,
-        ),
+      home: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 350),
+        child: homeChild,
       ),
     );
   }
