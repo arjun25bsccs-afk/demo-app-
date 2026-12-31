@@ -12,11 +12,13 @@ class LoginScreen extends StatefulWidget {
     super.key,
     required this.onLoginSuccess,
     this.onCreateAccount,
+    this.onForgotPassword,
     this.onBack,
   });
 
   final VoidCallback onLoginSuccess;
   final VoidCallback? onCreateAccount;
+  final VoidCallback? onForgotPassword;
   final VoidCallback? onBack;
 
   @override
@@ -164,7 +166,17 @@ class _LoginScreenState extends State<LoginScreen> {
                               onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                             ),
                           ),
-                          const SizedBox(height: AppSpacing.lg),
+                          const SizedBox(height: AppSpacing.sm),
+                          if (widget.onForgotPassword != null)
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: AppButton(
+                                label: 'Forgot password?',
+                                variant: AppButtonVariant.text,
+                                onPressed: widget.onForgotPassword,
+                              ),
+                            ),
+                          const SizedBox(height: AppSpacing.md),
                           AppButton(
                             label: 'Sign in',
                             icon: Icons.login_rounded,

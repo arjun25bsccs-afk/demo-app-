@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
+import 'screens/forgot_password_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/login_screen.dart';
@@ -11,7 +12,7 @@ import 'screens/splash_screen.dart';
 import 'theme/theme.dart';
 import 'widgets/widgets.dart';
 
-enum _AppStage { splash, onboarding, login, register, main }
+enum _AppStage { splash, onboarding, login, register, forgotPassword, main }
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({
@@ -63,7 +64,12 @@ class _RainWaterAppState extends State<RainWaterApp> {
           key: const ValueKey('login'),
           onLoginSuccess: () => setState(() => _stage = _AppStage.main),
           onCreateAccount: () => setState(() => _stage = _AppStage.register),
+          onForgotPassword: () => setState(() => _stage = _AppStage.forgotPassword),
           onBack: () => setState(() => _stage = _AppStage.onboarding),
+        ),
+      _AppStage.forgotPassword => ForgotPasswordScreen(
+          key: const ValueKey('forgotPassword'),
+          onBack: () => setState(() => _stage = _AppStage.login),
         ),
       _AppStage.register => RegisterScreen(
           key: const ValueKey('register'),
