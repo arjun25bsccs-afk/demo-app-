@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e493ccd] - 2026-12-31 15:28:58 IST
+
+- **Progression**: `668cc78` --> `0bf189f` --> `e493ccd`
+- **Old Commit Hash**: `668cc78`
+- **New Commit Hash**: `e493ccd`
+- **Timestamp (IST)**: `2026-12-31 15:28:58 IST`
+- **Commit Message**: `onboarding screen`
+
+### Progression Summary
+Rebuilt OnboardingScreen in Source-Code/lib/screens/onboarding_screen.dart as a 4-page PageView introducing Salary Scope, salary benchmarking, anonymous salary sharing, and main app features.
+Added animated page indicator dots, a top-right Skip button, Back/Next controls, and Get started / Sign in actions on the final page.
+Updated Source-Code/test/widget_test.dart to verify navigation across all four onboarding pages and the Skip flow.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__15-02-05.log is the latest log file and captures the M5 prompt requesting the Salary Scope onboarding pages and navigation.
+It also records the /commit-progression-changelog-builder command with the "onboarding screen" commit message.
+The onboarding page content, navigation state, and widget tests were generated and verified in the Flutter project rather than typed manually in the log.
+
+---
+
 ## [668cc78] - 2026-12-31 15:22:16 IST
 
 - **Progression**: `d86a2d8` --> `75c9280` --> `668cc78`
