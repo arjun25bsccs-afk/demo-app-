@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/theme.dart';
+import '../widgets/widgets.dart';
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
@@ -19,9 +20,8 @@ class DashboardScreen extends StatelessWidget {
           const SizedBox(height: AppSpacing.xxs),
           Text('Collection planner', style: textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
           const SizedBox(height: AppSpacing.xl),
-          Container(
-            padding: AppSpacing.cardPadding,
-            decoration: AppStyles.heroCardDecoration,
+          AppCard(
+            variant: AppCardVariant.hero,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -35,11 +35,11 @@ class DashboardScreen extends StatelessWidget {
                   style: textTheme.headlineSmall?.copyWith(color: AppColors.white),
                 ),
                 const SizedBox(height: AppSpacing.lg),
-                FilledButton.icon(
+                AppButton(
+                  label: 'Start calculation',
+                  icon: Icons.calculate,
+                  variant: AppButtonVariant.hero,
                   onPressed: onCalculate,
-                  style: AppStyles.heroPrimaryButtonStyle(context),
-                  icon: const Icon(Icons.calculate),
-                  label: const Text('Start calculation'),
                 ),
               ],
             ),

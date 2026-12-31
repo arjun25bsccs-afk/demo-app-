@@ -4,7 +4,8 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
-import 'theme/app_theme.dart';
+import 'theme/theme.dart';
+import 'widgets/widgets.dart';
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({super.key});
@@ -14,6 +15,13 @@ class RainWaterApp extends StatefulWidget {
 }
 
 class _RainWaterAppState extends State<RainWaterApp> {
+  static const _navItems = <AppNavItem>[
+    AppNavItem(label: 'Home', icon: Icons.home_outlined, selectedIcon: Icons.home),
+    AppNavItem(label: 'Calculate', icon: Icons.calculate_outlined, selectedIcon: Icons.calculate),
+    AppNavItem(label: 'History', icon: Icons.history_outlined, selectedIcon: Icons.history),
+    AppNavItem(label: 'Guide', icon: Icons.menu_book_outlined, selectedIcon: Icons.menu_book),
+  ];
+
   final ThemeMode _themeMode = ThemeMode.system;
   int _selectedIndex = 0;
 
@@ -34,15 +42,10 @@ class _RainWaterAppState extends State<RainWaterApp> {
       themeMode: _themeMode,
       home: Scaffold(
         body: IndexedStack(index: _selectedIndex, children: destinations),
-        bottomNavigationBar: NavigationBar(
+        bottomNavigationBar: AppBottomNavBar(
           selectedIndex: _selectedIndex,
           onDestinationSelected: (index) => setState(() => _selectedIndex = index),
-          destinations: const [
-            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
-            NavigationDestination(icon: Icon(Icons.calculate_outlined), selectedIcon: Icon(Icons.calculate), label: 'Calculate'),
-            NavigationDestination(icon: Icon(Icons.history_outlined), selectedIcon: Icon(Icons.history), label: 'History'),
-            NavigationDestination(icon: Icon(Icons.menu_book_outlined), selectedIcon: Icon(Icons.menu_book), label: 'Guide'),
-          ],
+          items: _navItems,
         ),
       ),
     );

@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../widgets/widgets.dart';
+
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('History')),
-      body: const Center(child: Text('No saved calculations')),
+    return const Scaffold(
+      appBar: AppTopBar(title: 'History'),
+      body: Center(child: Text('No saved calculations')),
     );
   }
 }
