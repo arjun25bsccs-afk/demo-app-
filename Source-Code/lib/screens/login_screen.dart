@@ -11,10 +11,12 @@ class LoginScreen extends StatefulWidget {
   const LoginScreen({
     super.key,
     required this.onLoginSuccess,
+    this.onCreateAccount,
     this.onBack,
   });
 
   final VoidCallback onLoginSuccess;
+  final VoidCallback? onCreateAccount;
   final VoidCallback? onBack;
 
   @override
@@ -190,7 +192,16 @@ class _LoginScreenState extends State<LoginScreen> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
+                    if (widget.onCreateAccount != null) ...[
+                      const SizedBox(height: AppSpacing.sm),
+                      AppButton(
+                        label: 'Create an account',
+                        variant: AppButtonVariant.outlined,
+                        isExpanded: true,
+                        onPressed: widget.onCreateAccount,
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.xs),
                     AppButton(
                       label: 'Continue as guest',
                       variant: AppButtonVariant.text,
