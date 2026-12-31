@@ -4,12 +4,13 @@ import 'screens/calculator_screen.dart';
 import 'screens/dashboard_screen.dart';
 import 'screens/guide_screen.dart';
 import 'screens/history_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/splash_screen.dart';
 import 'theme/theme.dart';
 import 'widgets/widgets.dart';
 
-enum _AppStage { splash, onboarding, main }
+enum _AppStage { splash, onboarding, login, main }
 
 class RainWaterApp extends StatefulWidget {
   const RainWaterApp({
@@ -55,6 +56,12 @@ class _RainWaterAppState extends State<RainWaterApp> {
       _AppStage.onboarding => OnboardingScreen(
           key: const ValueKey('onboarding'),
           onContinue: () => setState(() => _stage = _AppStage.main),
+          onSignIn: () => setState(() => _stage = _AppStage.login),
+        ),
+      _AppStage.login => LoginScreen(
+          key: const ValueKey('login'),
+          onLoginSuccess: () => setState(() => _stage = _AppStage.main),
+          onBack: () => setState(() => _stage = _AppStage.onboarding),
         ),
       _AppStage.main => Scaffold(
           key: const ValueKey('main'),

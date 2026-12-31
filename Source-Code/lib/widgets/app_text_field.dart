@@ -20,6 +20,7 @@ class AppTextField extends StatelessWidget {
     this.validator,
     this.onChanged,
     this.onTap,
+    this.obscureText = false,
     this.readOnly = false,
     this.enabled = true,
     this.maxLines = 1,
@@ -38,6 +39,7 @@ class AppTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final ValueChanged<String>? onChanged;
   final VoidCallback? onTap;
+  final bool obscureText;
   final bool readOnly;
   final bool enabled;
   final int maxLines;
@@ -62,6 +64,7 @@ class AppTextField extends StatelessWidget {
           validator: validator,
           onChanged: onChanged,
           onTap: onTap,
+          obscureText: obscureText,
           readOnly: readOnly,
           enabled: enabled,
           maxLines: maxLines,

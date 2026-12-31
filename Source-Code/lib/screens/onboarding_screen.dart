@@ -27,9 +27,11 @@ class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({
     super.key,
     required this.onContinue,
+    this.onSignIn,
   });
 
   final VoidCallback onContinue;
+  final VoidCallback? onSignIn;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -184,7 +186,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   label: 'Sign in',
                   variant: AppButtonVariant.text,
                   isExpanded: true,
-                  onPressed: widget.onContinue,
+                  onPressed: widget.onSignIn ?? widget.onContinue,
                 ),
               ],
             ],
