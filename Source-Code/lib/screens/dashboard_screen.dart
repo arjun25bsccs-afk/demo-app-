@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/theme.dart';
+
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onCalculate});
 
@@ -7,31 +9,35 @@ class DashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
     return SafeArea(
       child: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+        padding: AppSpacing.screenPadding,
         children: [
-          Text('RainWater', style: Theme.of(context).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text('Collection planner', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
-          const SizedBox(height: 24),
+          Text('RainWater', style: textTheme.headlineMedium),
+          const SizedBox(height: AppSpacing.xxs),
+          Text('Collection planner', style: textTheme.titleMedium?.copyWith(color: colors.onSurfaceVariant)),
+          const SizedBox(height: AppSpacing.xl),
           Container(
-            padding: const EdgeInsets.all(22),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(colors: [colors.primary, colors.tertiary]),
-              borderRadius: BorderRadius.circular(24),
-            ),
+            padding: AppSpacing.cardPadding,
+            decoration: AppStyles.heroCardDecoration,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('READY TO PLAN?', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.w700)),
-                const SizedBox(height: 8),
-                const Text('Estimate your rainwater potential', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800)),
-                const SizedBox(height: 18),
+                Text(
+                  'READY TO PLAN?',
+                  style: textTheme.labelMedium?.copyWith(color: Colors.white70, letterSpacing: 0.8),
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  'Estimate your rainwater potential',
+                  style: textTheme.headlineSmall?.copyWith(color: AppColors.white),
+                ),
+                const SizedBox(height: AppSpacing.lg),
                 FilledButton.icon(
                   onPressed: onCalculate,
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: colors.primary),
+                  style: AppStyles.heroPrimaryButtonStyle(context),
                   icon: const Icon(Icons.calculate),
                   label: const Text('Start calculation'),
                 ),
