@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [668cc78] - 2026-12-31 15:22:16 IST
+
+- **Progression**: `d86a2d8` --> `75c9280` --> `668cc78`
+- **Old Commit Hash**: `d86a2d8`
+- **New Commit Hash**: `668cc78`
+- **Timestamp (IST)**: `2026-12-31 15:22:16 IST`
+- **Commit Message**: `splash screen`
+
+### Progression Summary
+Added a branded SplashScreen in Source-Code/lib/screens/splash_screen.dart with Salary Scope branding, fade/scale entrance animation, loading indicator, and timed transition.
+Added OnboardingScreen in Source-Code/lib/screens/onboarding_screen.dart with Get started and Sign in actions using the shared AppCard and AppButton components.
+Wired the splash-to-onboarding-to-main-shell flow in app.dart and added widget tests in test/widget_test.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__15-02-05.log is the latest log file and captures the M4 prompt requesting a Salary Scope splash screen transitioning to onboarding or login.
+It also records the /commit-progression-changelog-builder invocation with the "splash screen" commit message and the follow-up push request.
+The Dart screen and test files were generated and verified in the Flutter project rather than typed manually in the log.
+
+---
+
 ## [d86a2d8] - 2026-12-31 15:15:22 IST
 
 - **Progression**: `560a937` --> `20e3219` --> `d86a2d8`
