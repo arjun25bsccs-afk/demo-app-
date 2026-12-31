@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f78fc25] - 2026-12-31 15:49:17 IST
+
+- **Progression**: `f482e7b` --> `7ca9853` --> `f78fc25`
+- **Old Commit Hash**: `f482e7b`
+- **New Commit Hash**: `f78fc25`
+- **Timestamp (IST)**: `2026-12-31 15:49:17 IST`
+- **Commit Message**: `forgot -password`
+
+### Progression Summary
+Created ForgotPasswordScreen in Source-Code/lib/screens/forgot_password_screen.dart with email validation and a frontend-only confirmation state without sending emails or connecting to a server.
+Added Back to sign in and Use a different email actions in the confirmation state.
+Wired ForgotPasswordScreen into LoginScreen and RainWaterApp, and added widget tests in Source-Code/test/forgot_password_test.dart.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__15-02-05.log is the latest log file and captures the M8 prompt requesting a forgot-password screen with email validation and a frontend-only confirmation state.
+It also records the /commit-progression-changelog-builder command with the "forgot -password" commit message.
+The forgot-password screen, routing updates, and widget tests were generated and verified in the Flutter project rather than typed manually in the log.
+
+---
+
 ## [f482e7b] - 2026-12-31 15:42:01 IST
 
 - **Progression**: `c8693f4` --> `1b5e9c6` --> `f482e7b`
